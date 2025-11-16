@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noodle Magazine - Interactive Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="interaction-info">
+        💡 Hover to connect • Click to spawn particles
+    </div>
+
+    <div class="content">
+        <div class="main">
+            <div class="logo">
+                <span>FREE</span>  TIME
+            </div>
+
+            <div class="_search">
+                <input type="text" class="search-box" placeholder="Search...">
+                <button class="search-btn"></button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="width: 100%; margin-bottom: 10px;">
+                <a href="#">Privacy policy</a> - 
+                <a href="#">Content removal</a> - 
+                <a href="#">Contact us</a>
+            </div>
+            <div>
+                <span style="color: #ff0000;">FREE TIME</span> - Made with <span class="heart">❤️</span>
+                <span class="age-badge">Dial</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+    background: orange;
+    color: white;
+}
+
+/* Particle Canvas */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    background: #000000;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 80px auto 0;
+    padding: 20px;
+    pointer-events: all;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 3rem;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.logo span {
+    color: #ff0000;
+}
+
+._search {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    margin: 0 auto 3rem;
+}
+
+.search-box {
+    width: 100%;
+    padding: 18px 60px 18px 25px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.search-box:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.search-box::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.search-btn::before {
+    content: "🔍";
+    font-size: 18px;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-flow: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    z-index: 10;
+    pointer-events: all;
+}
+
+.footer a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.footer .heart {
+    color: #ff0000;
+}
+
+.age-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    line-height: 46px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-left: 15px;
+}
+
+.interaction-info {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 100;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.interaction-info:hover {
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2rem;
+    }
+
+    ._search {
+        max-width: 90%;
+    }
+
+    .footer {
+        font-size: 12px;
+        padding: 15px 20px;
+    }
+
+    .age-badge {
+        width: 40px;
+        height: 40px;
+        line-height: 36px;
+        font-size: 16px;
+    }
+
+    .interaction-info {
+        top: 10px;
+        right: 10px;
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+}
+// Particles.js Configuration - Exact from noodlemagazine.com
+particlesJS("particles-js", {
+    particles: {
+        number: {
+            value: 120,
+            density: {
+                enable: true,
+                value_area: 800
+            }
+        },
+        color: {
+            value: "#ffffff"
+        },
+        shape: {
+            type: "circle",
+            stroke: {
+                width: 0,
+                color: "#000000"
+            },
+            polygon: {
+                nb_sides: 5
+            }
+        },
+        opacity: {
+            value: 0.5,
+            random: true,
+            anim: {
+                enable: true,
+                speed: 1,
+                opacity_min: 0.1,
+                sync: false
+            }
+        },
+        size: {
+            value: 3,
+            random: true,
+            anim: {
+                enable: true,
+                speed: 40,
+                size_min: 0.1,
+                sync: false
+            }
+        },
+        line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#ffffff",
+            opacity: 0.4,
+            width: 1
+        },
+        move: {
+            enable: true,
+            speed: 6,
+            direction: "none",
+            random: false,
+            straight: false,
+            out_mode: "out",
+            bounce: false,
+            attract: {
+                enable: true,
+                rotateX: 600,
+                rotateY: 1200
+            }
+        }
+    },
+    interactivity: {
+        detect_on: "canvas",
+        events: {
+            onhover: {
+                enable: true,
+                mode: "grab"
+            },
+            onclick: {
+                enable: true,
+                mode: "push"
+            },
+            resize: true
+        },
+        modes: {
+            grab: {
+                distance: 140,
+                line_linked: {
+                    opacity: 1
+                }
+            },
+            bubble: {
+                distance: 400,
+                size: 40,
+                duration: 2,
+                opacity: 8,
+                speed: 3
+            },
+            repulse: {
+                distance: 200,
+                duration: 0.4
+            },
+            push: {
+                particles_nb: 4
+            },
+            remove: {
+                particles_nb: 2
+            }
+        }
+    },
+    retina_detect: true
+});
+
+// Verify particles.js loaded and interactivity is working
+console.log('Particles.js initialized with full interactivity');
+
+// Additional check to ensure hover and click work
+const canvas = document.querySelector('#particles-js canvas');
+if (canvas) {
+    console.log('Canvas found - interactions enabled');
+    
+    canvas.addEventListener('click', function(e) {
+        console.log('Click detected at:', e.clientX, e.clientY);
+    });
+}
+
+// Search functionality
+document.querySelector('.search-box').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        const query = e.target.value;
+        if (query) {
+            console.log('Searching for:', query);
+            // Add your search logic here
+            // Example: window.location.href = '/search?q=' + encodeURIComponent(query);
+        }
+    }
+});
+
+document.querySelector('.search-btn').addEventListener('click', () => {
+    const query = document.querySelector('.search-box').value;
+    if (query) {
+        console.log('Searching for:', query);
+        // Add your search logic here
+        // Example: window.location.href = '/search?q=' + encodeURIComponent(query);
+    }
+});
+
+
